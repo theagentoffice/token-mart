@@ -28,3 +28,19 @@ body {
 
 @keyframes blink { 50% { opacity: 0; } }
 .cursor { animation: blink 1s step-end infinite; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+
+@keyframes bob { 50% { translate: 0 -6px; } }
+.bob { animation: bob 3s ease-in-out infinite; }
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-4px) rotate(-1deg); }
+  40%, 80% { transform: translateX(4px) rotate(1deg); }
+}
+.shake { animation: shake 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .bob, .cursor, .shake { animation: none; }
+}
