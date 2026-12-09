@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><filter id="s" x="-20%" y="-20%" width="150%" height="150%"><feOffset in="SourceAlpha" dx="10" dy="10" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="400" height="400" fill="#ffd23f"/><g filter="url(#s)" stroke="#000" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-6 200 215)">
+<rect x="45" y="105" width="310" height="220" rx="30" fill="#a78bfa"/>
+<circle cx="130" cy="205" r="48" fill="#fff"/>
+<circle cx="114" cy="196" r="5" fill="#000"/><circle cx="146" cy="196" r="5" fill="#000"/>
+<path d="M110 220q20 20 40 0" fill="none"/>
+<path d="M195 145H315A18 18 0 0 1 333 163V197A18 18 0 0 1 315 215H222L198 238L204 215H195A18 18 0 0 1 177 197V163A18 18 0 0 1 195 145Z" fill="#fff"/>
+<text x="255" y="191" font-size="28" stroke="none" fill="#000" font-family="ui-monospace, Menlo, monospace" font-weight="700" text-anchor="middle">hi!</text>
+<ellipse cx="275" cy="272" rx="32" ry="42" fill="#fff"/>
+<path d="M275 232V262" fill="none" stroke-width="6"/>
+</g>
+</g></svg>

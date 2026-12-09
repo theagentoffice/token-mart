@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><filter id="s" x="-20%" y="-20%" width="150%" height="150%"><feOffset in="SourceAlpha" dx="10" dy="10" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="400" height="400" fill="#ff6b9d"/><g filter="url(#s)" stroke="#000" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 88L90 114L44 182L96 212L122 182V335H278V182L304 212L356 182L310 114L250 88Q200 128 150 88Z" fill="#5ce1e6"/>
+<text x="200" y="225" font-size="36" stroke="none" fill="#000" font-family="ui-monospace, Menlo, monospace" font-weight="700" text-anchor="middle">SHIP IT</text>
+<text x="200" y="268" font-size="36" stroke="none" fill="#000" font-family="ui-monospace, Menlo, monospace" font-weight="700" text-anchor="middle">FRIDAY</text>
+<text x="200" y="306" font-size="16" stroke="none" fill="#000" font-family="ui-monospace, Menlo, monospace" font-weight="700" text-anchor="middle">no rollbacks</text>
+</g></svg>

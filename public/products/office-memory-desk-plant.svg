@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><filter id="s" x="-20%" y="-20%" width="150%" height="150%"><feOffset in="SourceAlpha" dx="10" dy="10" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="400" height="400" fill="#ff6b9d"/><g filter="url(#s)" stroke="#000" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M200 225C148 200 112 140 128 82C182 110 206 165 200 225Z" fill="#b8ff3c"/>
+<path d="M200 225C252 200 288 140 272 82C218 110 194 165 200 225Z" fill="#b8ff3c"/>
+<path d="M200 225C166 178 170 112 200 52C230 112 234 178 200 225Z" fill="#b8ff3c"/>
+<path d="M122 240H278L258 345H142Z" fill="#ffd23f"/>
+<rect x="108" y="215" width="184" height="36" rx="10" fill="#ffd23f"/>
+<text x="200" y="305" font-size="26" stroke="none" fill="#000" font-family="ui-monospace, Menlo, monospace" font-weight="700" text-anchor="middle">MEMORY</text>
+</g></svg>

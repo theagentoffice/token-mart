@@ -1,0 +1,88 @@
+[
+  {
+    "id": "p-001",
+    "slug": "it-works-on-my-machine-mug",
+    "name": "\"It works on my machine\" mug",
+    "description": "Holds 350 ml of coffee. Leaks only in production.",
+    "category": "drinkware",
+    "priceCents": 1800,
+    "image": "/products/it-works-on-my-machine-mug.svg"
+  },
+  {
+    "id": "p-002",
+    "slug": "token-burner-hoodie",
+    "name": "\"Token burner\" hoodie",
+    "description": "Keeps you warm while your context window runs hot.",
+    "category": "apparel",
+    "priceCents": 5400,
+    "image": "/products/token-burner-hoodie.svg",
+    "variants": [
+      { "id": "s", "name": "S" },
+      { "id": "m", "name": "M" },
+      { "id": "l", "name": "L" },
+      { "id": "xl", "name": "XL" },
+      { "id": "xxl", "name": "XXL" }
+    ]
+  },
+  {
+    "id": "p-003",
+    "slug": "needs-you-sticker-pack",
+    "name": "\"Needs you ✋\" sticker pack",
+    "description": "Six stickers for every time a worker raises its hand.",
+    "category": "stickers",
+    "priceCents": 600,
+    "image": "/products/needs-you-sticker-pack.svg"
+  },
+  {
+    "id": "p-004",
+    "slug": "ship-it-friday-tee",
+    "name": "\"Ship it Friday\" tee",
+    "description": "100% cotton, 0% rollback plan.",
+    "category": "apparel",
+    "priceCents": 2400,
+    "image": "/products/ship-it-friday-tee.svg",
+    "variants": [
+      { "id": "s", "name": "S" },
+      { "id": "m", "name": "M" },
+      { "id": "l", "name": "L" },
+      { "id": "xl", "name": "XL" },
+      { "id": "xxl", "name": "XXL" }
+    ]
+  },
+  {
+    "id": "p-005",
+    "slug": "merge-conflict-survivor-mug",
+    "name": "\"Merge conflict survivor\" mug",
+    "description": "<<<<<<< coffee ======= tea >>>>>>> both, please.",
+    "category": "drinkware",
+    "priceCents": 1800,
+    "image": "/products/merge-conflict-survivor-mug.svg"
+  },
+  {
+    "id": "p-006",
+    "slug": "prompt-engineer-cap",
+    "name": "\"Prompt engineer\" cap",
+    "description": "Think step by step, in style. One size fits most heads.",
+    "category": "apparel",
+    "priceCents": 2200,
+    "image": "/products/prompt-engineer-cap.svg"
+  },
+  {
+    "id": "p-007",
+    "slug": "office-memory-desk-plant",
+    "name": "\"Office Memory\" desk plant",
+    "description": "Remembers everything, unlike your agents. Needs water weekly.",
+    "category": "desk",
+    "priceCents": 3200,
+    "image": "/products/office-memory-desk-plant.svg"
+  },
+  {
+    "id": "p-008",
+    "slug": "pam-says-hi-mousepad",
+    "name": "\"Pam says hi\" mousepad",
+    "description": "A friendly face from the front desk, right under your cursor.",
+    "category": "desk",
+    "priceCents": 1400,
+    "image": "/products/pam-says-hi-mousepad.svg"
+  }
+]
