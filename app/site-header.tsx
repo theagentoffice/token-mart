@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useCart } from "./cart";
 import { Marquee } from "./fun";
 
 export function SiteHeader() {
+  const { count, pulse, open } = useCart();
   return (
     <>
       <Marquee />
@@ -10,11 +14,11 @@ export function SiteHeader() {
           <Link href="/" className="font-mono text-lg font-semibold tracking-tight">
             token<span className="text-accent">_</span>mart
           </Link>
-          <div className="group relative">
+          <div className="relative">
             <button
               type="button"
-              aria-label="Cart (still compiling)"
-              aria-describedby="cart-tooltip"
+              onClick={open}
+              aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
               className="rounded-full border border-line p-2 text-muted transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"
             >
               <svg
@@ -32,13 +36,15 @@ export function SiteHeader() {
                 <circle cx="17" cy="20" r="1.3" />
               </svg>
             </button>
-            <span
-              id="cart-tooltip"
-              role="tooltip"
-              className="pointer-events-none absolute right-0 top-full z-10 mt-2 whitespace-nowrap rounded-md border-2 border-black bg-accent px-3 py-1.5 font-mono text-xs font-bold text-black opacity-0 shadow-[4px_4px_0_#000] transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
-            >
-              Cart is still compiling…
-            </span>
+            {count > 0 && (
+              <span
+                key={pulse}
+                aria-hidden
+                className="pop pointer-events-none absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-black bg-accent px-1 font-mono text-[11px] font-bold leading-none tabular-nums text-black"
+              >
+                {count}
+              </span>
+            )}
           </div>
         </div>
       </header>
