@@ -10,6 +10,10 @@ export function SiteHeader() {
           <Link href="/" className="font-mono text-lg font-semibold tracking-tight">
             token<span className="text-accent">_</span>mart
           </Link>
+          <div className="flex items-center gap-4">
+          <Link href="/shop" className="font-mono text-sm text-muted transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none">
+            Shop
+          </Link>
           <div className="group relative">
             <button
               type="button"
@@ -39,6 +43,7 @@ export function SiteHeader() {
             >
               Cart is still compiling…
             </span>
+          </div>
           </div>
         </div>
       </header>

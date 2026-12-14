@@ -1,7 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
-import { formatDollars, formatTokens, products } from "@/data/products";
-import { ImpatientButton, RotatingWord, StickerWall, TokenCounter } from "./fun";
+import { categories, products } from "@/data/products";
+import { RotatingWord, StickerWall, TokenCounter } from "./fun";
+import { ProductCard } from "./product-card";
+
+const featured = categories.flatMap((c) => products.find((p) => p.category === c.id) ?? []);
 
 export default function Home() {
   return (
@@ -17,7 +19,12 @@ export default function Home() {
             work. Paid for in dollars. Priced in tokens.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ImpatientButton />
+            <Link
+              href="/shop"
+              className="rounded-md bg-accent px-5 py-3 font-medium text-black transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              Shop now
+            </Link>
             <a
               href="https://theagentoffice.app"
               className="rounded-md border border-line px-5 py-3 font-medium hover:border-muted"
@@ -33,31 +40,35 @@ export default function Home() {
         <StickerWall />
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-6xl px-6 pb-16">
         <h2 className="mb-6 font-mono text-sm uppercase tracking-widest text-muted">
-          On the shelves
+          Browse the aisles
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((p, i) => (
+          {categories.map((c) => (
             <Link
-              key={p.id}
-              href={`/products/${p.slug}`}
-              className={`block rounded-xl border border-line bg-panel p-4 transition-transform duration-200 hover:scale-105 hover:border-accent focus-visible:border-accent focus-visible:outline-none ${i % 2 ? "hover:rotate-2" : "hover:-rotate-2"}`}
+              key={c.id}
+              href={`/shop?category=${c.id}`}
+              className="block rounded-xl border border-line bg-panel p-6 transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none"
             >
-              <Image
-                src={p.image}
-                alt=""
-                width={400}
-                height={400}
-                className="aspect-square w-full rounded-lg"
-              />
-              <p className="mt-4 font-medium">{p.name}</p>
-              <p className="mt-1 text-sm text-muted">{p.description}</p>
-              <p className="mt-3 flex items-baseline justify-between gap-2">
-                <span className="text-lg font-semibold">{formatDollars(p.priceCents)}</span>
-                <span className="font-mono text-xs text-accent">{formatTokens(p.priceCents)}</span>
-              </p>
+              <p className="text-lg font-semibold">{c.label}</p>
+              <p className="mt-1 text-sm text-muted">{c.blurb}</p>
+              <p className="mt-4 font-mono text-sm text-accent">Browse →</p>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2 className="font-mono text-sm uppercase tracking-widest text-muted">On the shelves</h2>
+          <Link href="/shop" className="font-mono text-sm text-accent hover:underline">
+            See all →
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((p, i) => (
+            <ProductCard key={p.id} product={p} index={i} />
           ))}
         </div>
       </section>

@@ -35,12 +35,6 @@ body {
 @keyframes bob { 50% { translate: 0 -6px; } }
 .bob { animation: bob 3s ease-in-out infinite; }
 
-@keyframes shake {
-  20%, 60% { transform: translateX(-4px) rotate(-1deg); }
-  40%, 80% { transform: translateX(4px) rotate(1deg); }
-}
-.shake { animation: shake 0.4s; }
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .bob, .cursor, .shake { animation: none; }
+  .marquee, .bob, .cursor { animation: none; }
 }

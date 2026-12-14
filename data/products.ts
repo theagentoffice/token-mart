@@ -29,3 +29,10 @@ export function formatTokens(cents: number) {
   );
   return `≈ ${tokens} tokens`;
 }
+
+export const categories: { id: Category; label: string; blurb: string }[] = [
+  { id: "stickers", label: "Stickers", blurb: "Cover your laptop. Hide the stack traces." },
+  { id: "drinkware", label: "Drinkware", blurb: "Fuel for the human in the loop." },
+  { id: "apparel", label: "Apparel", blurb: "Look busy while the agents are." },
+  { id: "desk", label: "Desk", blurb: "Make the cubicle a little less 404." },
+];

@@ -73,33 +73,6 @@ export function TokenCounter() {
   );
 }
 
-const replies = [
-  "Shop is being built",
-  "Asked a worker…",
-  "Worker says 5 more minutes",
-  "Worker's hand is up ✋",
-  "PR is in review",
-  "Okay, it's really almost done",
-  "Please stop clicking",
-];
-
-export function ImpatientButton() {
-  const [i, setI] = useState(0);
-  const [shake, setShake] = useState(false);
-  return (
-    <button
-      onClick={() => {
-        setI((v) => Math.min(v + 1, replies.length - 1));
-        setShake(true);
-        setTimeout(() => setShake(false), 400);
-      }}
-      className={`rounded-md bg-accent px-5 py-3 font-medium text-black transition-transform hover:-translate-y-0.5 active:translate-y-0 ${shake ? "shake" : ""}`}
-    >
-      {replies[i]}
-    </button>
-  );
-}
-
 const stickers = [
   { text: "LGTM", bg: "#b8ff3c", fg: "#000", x: 8, y: 6, r: -8, shape: "rounded-full" },
   { text: "works on my machine", bg: "#ff6b9d", fg: "#000", x: 28, y: 4, r: 6, shape: "rounded-xl" },
