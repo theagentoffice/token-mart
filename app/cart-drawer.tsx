@@ -8,6 +8,7 @@ import { useCart, type CartLine } from "./cart";
 export function CartDrawer() {
   const { isOpen, close, lines, count, subtotalCents } = useCart();
   const closeButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -17,6 +18,20 @@ export function CartDrawer() {
     closeButton.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      if (e.key !== "Tab" || !panel.current) return;
+      const focusable = panel.current.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!panel.current.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -34,6 +49,7 @@ export function CartDrawer() {
         className={`absolute inset-0 bg-black/70 transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"}`}
       />
       <aside
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label="Cart"
@@ -72,7 +88,7 @@ export function CartDrawer() {
                 <span className="text-2xl font-semibold tabular-nums">{formatDollars(subtotalCents)}</span>
               </p>
               <p className="mt-1 text-right font-mono text-xs text-accent">{formatTokens(subtotalCents)}</p>
-              <p className="mt-3 text-xs text-muted">Shipping and the 10% hallucination fee are calculated later.</p>
+              <p className="mt-3 text-xs text-muted">Prices already include the 10% hallucination fee.</p>
             </div>
           </>
         )}
