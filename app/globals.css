@@ -41,6 +41,11 @@ body {
 }
 .shake { animation: shake 0.4s; }
 
+@keyframes pop {
+  40% { transform: scale(1.5); }
+}
+.pop { animation: pop 0.35s; }
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .bob, .cursor, .shake { animation: none; }
+  .marquee, .bob, .cursor, .shake, .pop { animation: none; }
 }

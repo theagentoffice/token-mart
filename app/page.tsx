@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatDollars, formatTokens, products } from "@/data/products";
+import { AddToCart } from "./add-to-cart";
 import { ImpatientButton, RotatingWord, StickerWall, TokenCounter } from "./fun";
 
 export default function Home() {
@@ -39,25 +40,30 @@ export default function Home() {
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p, i) => (
-            <Link
+            <div
               key={p.id}
-              href={`/products/${p.slug}`}
-              className={`block rounded-xl border border-line bg-panel p-4 transition-transform duration-200 hover:scale-105 hover:border-accent focus-visible:border-accent focus-visible:outline-none ${i % 2 ? "hover:rotate-2" : "hover:-rotate-2"}`}
+              className={`relative rounded-xl border border-line bg-panel transition-transform duration-200 hover:scale-105 hover:border-accent focus-within:border-accent ${i % 2 ? "hover:rotate-2" : "hover:-rotate-2"}`}
             >
-              <Image
-                src={p.image}
-                alt=""
-                width={400}
-                height={400}
-                className="aspect-square w-full rounded-lg"
-              />
-              <p className="mt-4 font-medium">{p.name}</p>
-              <p className="mt-1 text-sm text-muted">{p.description}</p>
-              <p className="mt-3 flex items-baseline justify-between gap-2">
-                <span className="text-lg font-semibold">{formatDollars(p.priceCents)}</span>
-                <span className="font-mono text-xs text-accent">{formatTokens(p.priceCents)}</span>
-              </p>
-            </Link>
+              <Link
+                href={`/products/${p.slug}`}
+                className="block rounded-xl p-4 focus-visible:outline-none"
+              >
+                <Image
+                  src={p.image}
+                  alt=""
+                  width={400}
+                  height={400}
+                  className="aspect-square w-full rounded-lg"
+                />
+                <p className="mt-4 font-medium">{p.name}</p>
+                <p className="mt-1 text-sm text-muted">{p.description}</p>
+                <p className="mt-3 flex items-baseline justify-between gap-2">
+                  <span className="text-lg font-semibold">{formatDollars(p.priceCents)}</span>
+                  <span className="font-mono text-xs text-accent">{formatTokens(p.priceCents)}</span>
+                </p>
+              </Link>
+              <AddToCart product={p} compact />
+            </div>
           ))}
         </div>
       </section>
