@@ -49,6 +49,7 @@ function FullAdd({ product, variantId }: { product: Product; variantId?: string 
     <button
       type="button"
       disabled={needsSize}
+      aria-live="polite"
       onClick={() => {
         add(product, variantId);
         show();
@@ -56,9 +57,6 @@ function FullAdd({ product, variantId }: { product: Product; variantId?: string 
       className="rounded-md border-2 border-black bg-accent px-6 py-3 font-mono font-bold text-black shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_#000] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
     >
       {needsSize ? "Pick a size first" : (text ?? "Add to cart")}
-      <span role="status" className="sr-only">
-        {text}
-      </span>
     </button>
   );
 }
